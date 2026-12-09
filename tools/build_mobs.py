@@ -28,7 +28,7 @@ def rects(grid, pal, x0, y0, cell):
 os.makedirs(OUT, exist_ok=True)
 cell=24; x0=(680-8*cell)//2; y0=16; H=y0+8*cell+16
 for key,(zh,pal,grid) in MOBS.items():
-    svg=(f'<svg width="100%" viewBox="0 0 680 {H}" role="img"><title>{zh}</title><desc>8×8 像素的{zh}</desc>'
+    svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 {H}" role="img"><title>{zh}</title><desc>8×8 像素的{zh}</desc>'
          f'<g shape-rendering="crispEdges">{rects(grid,pal,x0,y0,cell)}</g></svg>\n')
     open(os.path.join(OUT,f"{key}.svg"),"w",encoding="utf-8").write(svg)
 print("ok", sorted(os.listdir(OUT)))
